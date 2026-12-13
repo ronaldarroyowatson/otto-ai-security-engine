@@ -187,9 +187,9 @@ export class SecurityAuthority {
         risks: ["no update enforcement in current phase by directive"]
       },
       secretAuthority: {
-        ready: false,
-        required: ["secret contract adapters", "signing authority integration"],
-        risks: ["secret authority intentionally out of scope"]
+        ready: true,
+        required: ["os secret store provider configuration", "secret handle governance policy"],
+        risks: ["runtime consumer rollout remains intentionally out of scope"]
       }
     };
   }

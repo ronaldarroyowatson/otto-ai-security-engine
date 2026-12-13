@@ -46,3 +46,60 @@ Documentation:
 - `docs/security/OTTO-CROSS-PLATFORM-NORMALIZATION-REPORT.md`
 - `docs/security/OTTO-PHASE0E-READINESS-ASSESSMENT.md`
 
+## Secret Authority and Capability Mediation (Phase 0E)
+
+Documentation:
+
+- `docs/security/OTTO-SECRET-AUTHORITY.md`
+- `docs/security/OTTO-CAPABILITY-MEDIATION-MODEL.md`
+- `docs/security/OTTO-SECRET-HANDLE-CATALOG.md`
+- `docs/security/OTTO-SECURITY-PHASE0E-REPORT.md`
+- `docs/security/OTTO-SECRET-AUTHORITY-TEST-RESULTS.md`
+- `docs/security/OTTO-CAPABILITY-MEDIATION-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0F-READINESS-ASSESSMENT.md`
+
+## Zero Trust Rollout Planning (Phase 0G)
+
+Documentation:
+
+- `docs/security/OTTO-SECURITY-SURFACE-CATALOG.md`
+- `docs/security/OTTO-POLICY-CATALOG.md`
+- `docs/security/OTTO-ZERO-TRUST-ROLLOUT-PLAN.md`
+- `docs/security/OTTO-PHASE0G-REPORT.md`
+
+## Wave 1 Read-Only Rollout (Phase 0H)
+
+Documentation:
+
+- `docs/security/OTTO-WAVE1-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-WAVE1-TEST-RESULTS.md`
+- `docs/security/OTTO-WAVE1-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0I-READINESS-ASSESSMENT.md`
+
+## Wave 2A Controlled Mutation Rollout (Phase 0J)
+
+Documentation:
+
+- `docs/security/OTTO-WAVE2A-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-WAVE2A-TEST-RESULTS.md`
+- `docs/security/OTTO-WAVE2A-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0K-READINESS-ASSESSMENT.md`
+
+## Rollback, Correlation, and Policy Hardening (Phase 0M.5)
+
+Documentation:
+
+- `docs/security/OTTO-ROLLBACK-HARDENING-REPORT.md`
+- `docs/security/OTTO-CORRELATION-PERSISTENCE-REPORT.md`
+- `docs/security/OTTO-POLICY-SCOPE-MAPPING.md`
+- `docs/security/OTTO-PHASE0N-READINESS-ASSESSMENT.md`
+
+## Wave 2B Controlled Metadata Mutation Rollout (Phase 0N)
+
+Documentation:
+
+- `docs/security/OTTO-WAVE2B-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-WAVE2B-TEST-RESULTS.md`
+- `docs/security/OTTO-WAVE2B-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0O-READINESS-ASSESSMENT.md`
+

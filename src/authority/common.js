@@ -1,6 +1,6 @@
-import pluginContracts from "@otto/plugin-contracts";
+import * as pluginContractsNamespace from "@otto/plugin-contracts";
 
-const contracts = pluginContracts?.default ?? pluginContracts;
+const contracts = pluginContractsNamespace?.default ?? pluginContractsNamespace;
 
 export const {
   validatePrincipalIdentity,

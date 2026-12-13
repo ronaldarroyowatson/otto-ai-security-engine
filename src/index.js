@@ -50,6 +50,32 @@ export {
   createOsSigningProvidersForPlatform,
   createSecurityAuthorityWithOsProviders
 } from "./providers/os/os-provider-integration.js";
+export {
+  WindowsSecretStoreProvider,
+  MacosSecretStoreProvider,
+  LinuxSecretStoreProvider,
+  createSecretStoreProviderForCurrentPlatform
+} from "./secret/providers/os-secret-store-providers.js";
+export { SecretStoreProvider } from "./secret/providers/secret-store-provider.js";
+export { MemoryOsSecretStoreProvider } from "./secret/providers/memory-os-secret-store-provider.js";
+export { SecretAuthority } from "./secret/secret-authority.js";
+export { CapabilityMediationService } from "./secret/capability-mediation-service.js";
+export {
+  runSecretMediationSimulation,
+  createDefaultSecretMediationScenarios
+} from "./secret/simulation/secret-mediation-simulation.js";
+export {
+  WAVE1_READONLY_OPERATIONS,
+  getWave1ReadOnlyOperation,
+  listWave1ReadOnlyOperations
+} from "./rollout/wave1-readonly-catalog.js";
+export { Wave1ReadOnlyRolloutService } from "./rollout/wave1-readonly-rollout-service.js";
+export { WAVE2A_CAPABILITIES, WAVE2A_OPERATIONS, getWave2aOperation } from "./rollout/wave2a-capabilities.js";
+export { digestMutationRequest, validateMutationEnvelope } from "./rollout/wave2a-mutation-envelope.js";
+export { CorrelationPersistenceStore } from "./rollout/correlation-persistence-store.js";
+export { Wave2aControlledMutationRolloutService } from "./rollout/wave2a-controlled-mutation-rollout-service.js";
+export { WAVE2B_CAPABILITIES, WAVE2B_OPERATIONS, getWave2bOperation } from "./rollout/wave2b-capabilities.js";
+export { Wave2bControlledMetadataRolloutService } from "./rollout/wave2b-controlled-metadata-rollout-service.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {
