@@ -8,6 +8,7 @@ export class IntegrationSimulationEnvironment {
     this.approvalAdapter = options.approvalAdapter;
     this.auditAdapter = options.auditAdapter;
     this.capabilityMapper = options.capabilityMapper;
+    this.normalizationLayer = options.normalizationLayer ?? null;
   }
 
   runSimulation(input) {
@@ -93,15 +94,23 @@ export class IntegrationSimulationEnvironment {
     }
 
     const auditEvents = this.auditAdapter.getAuditEvents({ correlationId });
+    const normalizedIdentity = this.normalizationLayer
+      ? this.normalizationLayer.normalizeIdentityResult(mappedIdentity)
+      : null;
+    const normalizedAuditEvents = this.normalizationLayer
+      ? auditEvents.map((event) => this.normalizationLayer.normalizeAuditRecord(event))
+      : null;
     return {
       principal: mappedIdentity.principal,
+      normalizedIdentity,
       request,
       decision,
       approval,
       approvalValidation,
       grant,
       grantValidation,
-      auditEvents
+      auditEvents,
+      normalizedAuditEvents
     };
   }
 }

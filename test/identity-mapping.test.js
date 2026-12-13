@@ -19,6 +19,7 @@ test("identity mapping service normalizes Windows/macOS/Linux identities to Otto
 
   const linux = service.mapIdentity("linux", {
     uid: 1001,
+    gid: 1001,
     username: "otto-linux-user"
   });
   assert.equal(linux.principal.principalId, "linux:1001");

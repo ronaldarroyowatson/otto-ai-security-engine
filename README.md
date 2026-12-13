@@ -36,3 +36,13 @@ Documentation:
 - `docs/security/OTTO-ISSUER-REGISTRY-DESIGN.md`
 - `docs/security/OTTO-PHASE0D-READINESS-ASSESSMENT.md`
 
+## OS Provider Integration (Phase 0D)
+
+Documentation:
+
+- `docs/security/OTTO-OS-PROVIDER-INTEGRATION.md`
+- `docs/security/OTTO-SECURITY-PHASE0D-REPORT.md`
+- `docs/security/OTTO-OS-PROVIDER-TEST-RESULTS.md`
+- `docs/security/OTTO-CROSS-PLATFORM-NORMALIZATION-REPORT.md`
+- `docs/security/OTTO-PHASE0E-READINESS-ASSESSMENT.md`
+

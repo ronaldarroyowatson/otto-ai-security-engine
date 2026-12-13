@@ -30,6 +30,26 @@ export { IssuerRegistry } from "./integration/issuer/issuer-registry.js";
 export { CapabilityMapper, createDefaultCapabilityMapper } from "./integration/capabilities/capability-mapper.js";
 export { ConsumerReadinessModel } from "./integration/readiness/consumer-readiness-model.js";
 export { IntegrationSimulationEnvironment } from "./integration/simulation/integration-simulation-environment.js";
+export { WindowsIdentityProvider } from "./providers/os/identity/windows-identity-provider.js";
+export { MacosIdentityProvider } from "./providers/os/identity/macos-identity-provider.js";
+export { LinuxIdentityProvider } from "./providers/os/identity/linux-identity-provider.js";
+export { WindowsEventLogAuditProvider } from "./providers/os/audit/windows-eventlog-audit-provider.js";
+export { MacosUnifiedLoggingAuditProvider } from "./providers/os/audit/macos-unified-logging-audit-provider.js";
+export { LinuxJournaldAuditProvider } from "./providers/os/audit/linux-journald-audit-provider.js";
+export {
+  WindowsOsApprovalSigner,
+  WindowsOsApprovalVerifier,
+  MacosOsApprovalSigner,
+  MacosOsApprovalVerifier,
+  LinuxOsApprovalSigner,
+  LinuxOsApprovalVerifier
+} from "./providers/os/signing/os-signing-providers.js";
+export { ProviderNormalizationLayer } from "./providers/normalization/provider-normalization-layer.js";
+export {
+  createOsAuditProviderForPlatform,
+  createOsSigningProvidersForPlatform,
+  createSecurityAuthorityWithOsProviders
+} from "./providers/os/os-provider-integration.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {

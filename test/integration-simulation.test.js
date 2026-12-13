@@ -1,31 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  IdentityMappingService,
   IntegrationSimulationEnvironment,
-  SecurityAuthority,
+  ProviderNormalizationLayer,
   SecurityAuthorityApprovalAdapter,
   SecurityAuthorityAuditAdapter,
   SecurityAuthorityAuthorizationAdapter,
   SecurityAuthorityCapabilityAdapter,
+  createSecurityAuthorityWithOsProviders,
   createDefaultCapabilityMapper
 } from "../src/index.js";
 
 test("integration simulation verifies request, grant, approval, and audit flow without Maestro integration", () => {
-  const authority = new SecurityAuthority();
+  const providerBundle = createSecurityAuthorityWithOsProviders();
+  const authority = providerBundle.authority;
   const simulation = new IntegrationSimulationEnvironment({
-    identityMappingService: new IdentityMappingService(),
+    identityMappingService: providerBundle.identityMappingService,
     authorizationAdapter: new SecurityAuthorityAuthorizationAdapter(authority),
     capabilityAdapter: new SecurityAuthorityCapabilityAdapter(authority),
     approvalAdapter: new SecurityAuthorityApprovalAdapter(authority),
     auditAdapter: new SecurityAuthorityAuditAdapter(authority),
-    capabilityMapper: createDefaultCapabilityMapper()
+    capabilityMapper: createDefaultCapabilityMapper(),
+    normalizationLayer: new ProviderNormalizationLayer()
   });
 
   const result = simulation.runSimulation({
     platform: "linux",
     rawIdentity: {
       uid: 1002,
+      gid: 1002,
       username: "sim-user"
     },
     consumer: "maestro",
@@ -43,4 +46,6 @@ test("integration simulation verifies request, grant, approval, and audit flow w
   }
   assert.equal(result.grantValidation.valid, true);
   assert.ok(result.auditEvents.length > 0);
+  assert.ok(result.normalizedIdentity);
+  assert.ok(result.normalizedAuditEvents);
 });

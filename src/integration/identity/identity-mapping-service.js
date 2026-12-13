@@ -1,5 +1,7 @@
 import { validatePrincipalIdentity } from "../../authority/common.js";
-import { DefaultOsIdentityProvider } from "./default-os-identity-provider.js";
+import { LinuxIdentityProvider } from "../../providers/os/identity/linux-identity-provider.js";
+import { MacosIdentityProvider } from "../../providers/os/identity/macos-identity-provider.js";
+import { WindowsIdentityProvider } from "../../providers/os/identity/windows-identity-provider.js";
 
 function assertValidPrincipal(principal) {
   const validation = validatePrincipalIdentity(principal);
@@ -11,9 +13,9 @@ function assertValidPrincipal(principal) {
 export class IdentityMappingService {
   constructor(options = {}) {
     this.providers = new Map();
-    this.registerProvider("windows", options.windowsProvider ?? new DefaultOsIdentityProvider("windows"));
-    this.registerProvider("macos", options.macosProvider ?? new DefaultOsIdentityProvider("macos"));
-    this.registerProvider("linux", options.linuxProvider ?? new DefaultOsIdentityProvider("linux"));
+    this.registerProvider("windows", options.windowsProvider ?? new WindowsIdentityProvider());
+    this.registerProvider("macos", options.macosProvider ?? new MacosIdentityProvider());
+    this.registerProvider("linux", options.linuxProvider ?? new LinuxIdentityProvider());
   }
 
   registerProvider(platform, provider) {
