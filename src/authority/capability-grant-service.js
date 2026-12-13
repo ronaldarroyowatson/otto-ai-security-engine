@@ -15,6 +15,9 @@ export class CapabilityGrantService {
     };
 
     ensureValid(validateCapabilityGrant(grant), "capabilityGrant");
+    if (this.grants.has(grant.grantId)) {
+      throw new Error(`Grant '${grant.grantId}' already exists.`);
+    }
     this.grants.set(grant.grantId, { ...grant });
     return { ...grant };
   }
@@ -34,7 +37,8 @@ export class CapabilityGrantService {
       return { valid: false, reason: "Grant has been revoked.", grant: { ...grant } };
     }
 
-    if (isExpired(grant.expiresAt)) {
+    const now = context.at ? new Date(context.at) : new Date();
+    if (isExpired(grant.expiresAt, now)) {
       return { valid: false, reason: "Grant has expired.", grant: { ...grant } };
     }
 
@@ -51,6 +55,11 @@ export class CapabilityGrantService {
     }
 
     return { valid: true, reason: "Grant is valid.", grant: { ...grant } };
+  }
+
+  getGrant(grantId) {
+    const grant = this.grants.get(grantId);
+    return grant ? { ...grant } : null;
   }
 
   revokeGrant(grantId, revocationReason, revokedAt = nowIso()) {

@@ -1,4 +1,6 @@
 import { ensureValid, isExpired, nowIso, randomId, validateApprovalArtifact } from "./common.js";
+import { DigestApprovalSigner } from "./signing/approval-signer.js";
+import { DigestApprovalVerifier } from "./signing/approval-verifier.js";
 
 export class ApprovalArtifactService {
   constructor(options = {}) {
@@ -6,15 +8,25 @@ export class ApprovalArtifactService {
     this.nonceIndex = new Map();
     this.trustedIssuers = new Set(options.trustedIssuers ?? ["approval-authority"]);
     this.defaultIssuer = options.defaultIssuer ?? "approval-authority";
+    this.signer = options.signer ?? new DigestApprovalSigner();
+    this.verifier = options.verifier ?? new DigestApprovalVerifier();
   }
 
   issueApproval(inputArtifact) {
-    const artifact = {
+    const unsignedArtifact = {
       ...inputArtifact,
       issuingAuthority: inputArtifact.issuingAuthority ?? this.defaultIssuer,
       nonce: inputArtifact.nonce ?? randomId("nonce"),
       issuedAt: inputArtifact.issuedAt ?? nowIso()
     };
+
+    const signature = this.signer ? this.signer.sign(unsignedArtifact) : undefined;
+    const artifact = signature
+      ? {
+          ...unsignedArtifact,
+          signature
+        }
+      : unsignedArtifact;
 
     ensureValid(validateApprovalArtifact(artifact), "approvalArtifact");
 
@@ -58,6 +70,13 @@ export class ApprovalArtifactService {
 
     if (options.expectedIssuer && options.expectedIssuer !== artifact.issuingAuthority) {
       return { valid: false, reason: "Approval issuer mismatch." };
+    }
+
+    if (artifact.signature) {
+      const signatureResult = this.verifier.verify(artifact);
+      if (!signatureResult.valid) {
+        return { valid: false, reason: signatureResult.reason };
+      }
     }
 
     return { valid: true, reason: "Approval artifact is valid." };

@@ -4,6 +4,13 @@ export { CapabilityGrantService } from "./authority/capability-grant-service.js"
 export { ApprovalArtifactService } from "./authority/approval-artifact-service.js";
 export { AuditService } from "./authority/audit-service.js";
 export { SecurityAuthority } from "./authority/security-authority.js";
+export { AuditProvider } from "./authority/audit/audit-provider.js";
+export { MemoryAuditProvider } from "./authority/audit/memory-audit-provider.js";
+export { PolicyProvider } from "./authority/policy/policy-provider.js";
+export { InMemoryPolicyProvider } from "./authority/policy/in-memory-policy-provider.js";
+export { createBaselinePolicyProvider } from "./authority/policy/baseline-policy-provider.js";
+export { ApprovalSigner, DigestApprovalSigner } from "./authority/signing/approval-signer.js";
+export { ApprovalVerifier, DigestApprovalVerifier } from "./authority/signing/approval-verifier.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {

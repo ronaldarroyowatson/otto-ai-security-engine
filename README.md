@@ -16,3 +16,12 @@ Documentation:
 - `docs/security/OTTO-SECURITY-PHASE0B-REPORT.md`
 - `docs/security/OTTO-SECURITY-AUTHORITY-TEST-RESULTS.md`
 
+## Authority Hardening (Phase 0B.5)
+
+Documentation:
+
+- `docs/security/OTTO-SECURITY-AUTHORITY-HARDENING.md`
+- `docs/security/OTTO-SECURITY-PHASE0B5-REPORT.md`
+- `docs/security/OTTO-SECURITY-HARDENING-TEST-RESULTS.md`
+- `docs/security/OTTO-INTEGRATION-READINESS-ASSESSMENT.md`
+

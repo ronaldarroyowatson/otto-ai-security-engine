@@ -1,8 +1,17 @@
 import { ensureValid, isExpired, nowIso, validateAuthorizationDecision, validateAuthorizationRequest, validatePrincipalIdentity } from "./common.js";
+import { createBaselinePolicyProvider } from "./policy/baseline-policy-provider.js";
 
 export class AuthorizationService {
   constructor(options = {}) {
     this.policyEvaluator = options.policyEvaluator ?? null;
+    this.policyProvider = options.policyProvider ?? createBaselinePolicyProvider();
+  }
+
+  registerPolicy(policy) {
+    if (!this.policyProvider || typeof this.policyProvider.registerPolicy !== "function") {
+      throw new Error("Policy provider does not support policy registration.");
+    }
+    return this.policyProvider.registerPolicy(policy);
   }
 
   authorize(principal, request) {
@@ -24,27 +33,29 @@ export class AuthorizationService {
       }
     }
 
-    if (request.extensions?.requiresApproval === true) {
+    const policyDecision = this.policyProvider.evaluate(principal, request);
+    if (policyDecision) {
+      const normalizedOutcome = this.#normalizeOutcome(policyDecision.outcome);
+      const approvalRequirements =
+        normalizedOutcome === "conditional" && (!policyDecision.approvalRequirements || policyDecision.approvalRequirements.length === 0)
+          ? [
+              {
+                authority: "approval-authority",
+                rationale: "Conditional outcome requires approval before execution."
+              }
+            ]
+          : (policyDecision.approvalRequirements ?? []);
+
       return this.#buildDecision(
         request,
-        "conditional",
-        "Approval required before capability can be exercised.",
-        ["policy://otto/security/approval-required/v1"],
-        [
-          {
-            authority: "approval-authority",
-            rationale: "Request marked as requiring approval."
-          }
-        ]
+        normalizedOutcome,
+        policyDecision.reason ?? "Policy evaluated request.",
+        policyDecision.policyReferences ?? ["policy://otto/security/default/v1"],
+        approvalRequirements
       );
     }
 
-    return this.#buildDecision(
-      request,
-      "allowed",
-      "Request validated and accepted by baseline authority policy.",
-      ["policy://otto/security/baseline-allow/v1"]
-    );
+    return this.#buildDecision(request, "allowed", "Request validated and accepted.");
   }
 
   #buildDecision(
@@ -70,5 +81,18 @@ export class AuthorizationService {
   #validatedDecision(decision) {
     ensureValid(validateAuthorizationDecision(decision), "authorizationDecision");
     return decision;
+  }
+
+  #normalizeOutcome(outcome) {
+    if (outcome === "allow") {
+      return "allowed";
+    }
+    if (outcome === "deny") {
+      return "denied";
+    }
+    if (outcome === "approval-required") {
+      return "conditional";
+    }
+    return outcome;
   }
 }

@@ -16,10 +16,26 @@ function toAuditOutcome(decisionOutcome) {
 
 export class SecurityAuthority {
   constructor(options = {}) {
-    this.authorizationService = options.authorizationService ?? new AuthorizationService();
+    this.authorizationService =
+      options.authorizationService ??
+      new AuthorizationService({
+        policyProvider: options.policyProvider,
+        policyEvaluator: options.policyEvaluator
+      });
     this.capabilityGrantService = options.capabilityGrantService ?? new CapabilityGrantService();
-    this.approvalArtifactService = options.approvalArtifactService ?? new ApprovalArtifactService();
-    this.auditService = options.auditService ?? new AuditService();
+    this.approvalArtifactService =
+      options.approvalArtifactService ??
+      new ApprovalArtifactService({
+        trustedIssuers: options.trustedIssuers,
+        defaultIssuer: options.defaultApprovalIssuer,
+        signer: options.signer,
+        verifier: options.verifier
+      });
+    this.auditService = options.auditService ?? new AuditService({ provider: options.auditProvider });
+  }
+
+  registerPolicy(policy) {
+    return this.authorizationService.registerPolicy(policy);
   }
 
   authorize(principal, request) {
@@ -151,5 +167,30 @@ export class SecurityAuthority {
 
   getAuditEvents(filter = {}) {
     return this.auditService.getAuditEvents(filter);
+  }
+
+  getIntegrationReadinessSnapshot() {
+    return {
+      maestro: {
+        ready: true,
+        required: ["authority facade contract mapping", "policy catalog alignment"],
+        risks: ["runtime wiring not implemented by design in phase 0B.5"]
+      },
+      pluginHost: {
+        ready: true,
+        required: ["capability translation map", "approval digest generation"],
+        risks: ["policy semantics expansion pending phase 0C"]
+      },
+      updateServices: {
+        ready: true,
+        required: ["update capability mapping", "service principal registry"],
+        risks: ["no update enforcement in current phase by directive"]
+      },
+      secretAuthority: {
+        ready: false,
+        required: ["secret contract adapters", "signing authority integration"],
+        risks: ["secret authority intentionally out of scope"]
+      }
+    };
   }
 }
