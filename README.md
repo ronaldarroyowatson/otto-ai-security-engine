@@ -6,3 +6,13 @@ The security engine enforces policy-based permission checks, approval workflows,
 
 The engine is verified and working. Automated tests cover allowed execution, denied execution, approval flow enforcement, and privilege-escalation attempts.
 
+## Security Authority Core (Phase 0B)
+
+The authority core is implemented with canonical service boundaries that consume Phase 0A contracts from `@otto/plugin-contracts`.
+
+Documentation:
+
+- `docs/security/OTTO-SECURITY-AUTHORITY-CORE.md`
+- `docs/security/OTTO-SECURITY-PHASE0B-REPORT.md`
+- `docs/security/OTTO-SECURITY-AUTHORITY-TEST-RESULTS.md`
+

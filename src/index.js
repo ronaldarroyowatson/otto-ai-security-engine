@@ -1,4 +1,9 @@
 const deepClone = (value) => JSON.parse(JSON.stringify(value));
+export { AuthorizationService } from "./authority/authorization-service.js";
+export { CapabilityGrantService } from "./authority/capability-grant-service.js";
+export { ApprovalArtifactService } from "./authority/approval-artifact-service.js";
+export { AuditService } from "./authority/audit-service.js";
+export { SecurityAuthority } from "./authority/security-authority.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {

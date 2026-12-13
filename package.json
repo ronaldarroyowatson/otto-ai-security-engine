@@ -6,6 +6,9 @@
                     "test":  "node --test",
                     "build":  "node --check src/index.js"
                 },
+    "dependencies":  {
+                         "@otto/plugin-contracts":  "file:../OttoSuite/otto-plugin-contracts"
+                     },
     "type":  "module",
     "private":  true
 }
