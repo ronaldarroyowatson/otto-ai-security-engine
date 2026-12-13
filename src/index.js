@@ -11,6 +11,25 @@ export { InMemoryPolicyProvider } from "./authority/policy/in-memory-policy-prov
 export { createBaselinePolicyProvider } from "./authority/policy/baseline-policy-provider.js";
 export { ApprovalSigner, DigestApprovalSigner } from "./authority/signing/approval-signer.js";
 export { ApprovalVerifier, DigestApprovalVerifier } from "./authority/signing/approval-verifier.js";
+export {
+  AuthorizationAdapter,
+  CapabilityAdapter,
+  ApprovalAdapter,
+  AuditAdapter
+} from "./integration/adapters/security-adapter-contracts.js";
+export {
+  SecurityAuthorityAuthorizationAdapter,
+  SecurityAuthorityCapabilityAdapter,
+  SecurityAuthorityApprovalAdapter,
+  SecurityAuthorityAuditAdapter
+} from "./integration/adapters/security-authority-adapters.js";
+export { IdentityMappingProvider } from "./integration/identity/identity-mapping-provider.js";
+export { DefaultOsIdentityProvider } from "./integration/identity/default-os-identity-provider.js";
+export { IdentityMappingService } from "./integration/identity/identity-mapping-service.js";
+export { IssuerRegistry } from "./integration/issuer/issuer-registry.js";
+export { CapabilityMapper, createDefaultCapabilityMapper } from "./integration/capabilities/capability-mapper.js";
+export { ConsumerReadinessModel } from "./integration/readiness/consumer-readiness-model.js";
+export { IntegrationSimulationEnvironment } from "./integration/simulation/integration-simulation-environment.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {

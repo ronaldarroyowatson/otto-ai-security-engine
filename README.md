@@ -25,3 +25,14 @@ Documentation:
 - `docs/security/OTTO-SECURITY-HARDENING-TEST-RESULTS.md`
 - `docs/security/OTTO-INTEGRATION-READINESS-ASSESSMENT.md`
 
+## Integration Adapter Framework (Phase 0C)
+
+Documentation:
+
+- `docs/security/OTTO-INTEGRATION-ADAPTER-FRAMEWORK.md`
+- `docs/security/OTTO-SECURITY-PHASE0C-REPORT.md`
+- `docs/security/OTTO-CONSUMER-INTEGRATION-READINESS.md`
+- `docs/security/OTTO-CAPABILITY-MAPPING-CATALOG.md`
+- `docs/security/OTTO-ISSUER-REGISTRY-DESIGN.md`
+- `docs/security/OTTO-PHASE0D-READINESS-ASSESSMENT.md`
+
