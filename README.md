@@ -103,3 +103,13 @@ Documentation:
 - `docs/security/OTTO-WAVE2B-CERTIFICATION.md`
 - `docs/security/OTTO-PHASE0O-READINESS-ASSESSMENT.md`
 
+## Context Security Capability Design (Phase 0Q)
+
+Documentation:
+
+- `docs/security/OTTO-CONTEXT-CAPABILITY-CATALOG.md`
+- `docs/security/OTTO-CONTEXT-POLICY-MAPPING.md`
+- `docs/security/OTTO-CONTEXT-AUDIT-REQUIREMENTS.md`
+- `docs/security/OTTO-WAVE2C-DRAFT-SCOPE.md`
+- `docs/security/OTTO-PHASE0R-READINESS-ASSESSMENT.md`
+
