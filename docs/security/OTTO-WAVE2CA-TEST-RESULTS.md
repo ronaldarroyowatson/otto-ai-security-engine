@@ -27,7 +27,7 @@ Validated:
 
 ## Results Summary
 
-- Full suite: **pass**
+- Full suite: **53/53 passing**
 - Build check: **pass**
 
 Wave 2C-A context.create rollout passed required validation checks.
