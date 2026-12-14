@@ -134,3 +134,13 @@ Documentation:
 - `docs/security/OTTO-WAVE2CB-DRAFT-SCOPE.md`
 - `docs/security/OTTO-PHASE0U-READINESS-ASSESSMENT.md`
 
+## Wave 2C-B Metadata Context Update Rollout (Phase 0U)
+
+Documentation:
+
+- `OTTO-PHASE0U-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-WAVE2CB-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-WAVE2CB-TEST-RESULTS.md`
+- `docs/security/OTTO-WAVE2CB-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0V-READINESS-ASSESSMENT.md`
+

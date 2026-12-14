@@ -87,6 +87,20 @@ export {
 } from "./rollout/wave2ca-capabilities.js";
 export { digestContextCreateRequest, validateContextCreateEnvelope } from "./rollout/wave2ca-context-create-envelope.js";
 export { Wave2caContextCreateRolloutService } from "./rollout/wave2ca-context-create-rollout-service.js";
+export {
+  WAVE2CB_CAPABILITIES,
+  WAVE2CB_ALLOWED_FIELDS,
+  WAVE2CB_PROHIBITED_FIELDS,
+  WAVE2CB_OPERATIONS,
+  getWave2cbOperation
+} from "./rollout/wave2cb-context-update-capabilities.js";
+export {
+  digestContextMetadataPatch,
+  digestContextSnapshot,
+  validateMetadataUpdatePatch,
+  validateContextMetadataUpdateEnvelope
+} from "./rollout/wave2cb-context-update-envelope.js";
+export { Wave2cbMetadataContextUpdateRolloutService } from "./rollout/wave2cb-metadata-context-update-rollout-service.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {
