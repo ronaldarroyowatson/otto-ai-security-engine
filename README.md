@@ -113,3 +113,13 @@ Documentation:
 - `docs/security/OTTO-WAVE2C-DRAFT-SCOPE.md`
 - `docs/security/OTTO-PHASE0R-READINESS-ASSESSMENT.md`
 
+## Wave 2C-A Context Create Rollout (Phase 0R)
+
+Documentation:
+
+- `OTTO-PHASE0R-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-WAVE2CA-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-WAVE2CA-TEST-RESULTS.md`
+- `docs/security/OTTO-WAVE2CA-CERTIFICATION.md`
+- `docs/security/OTTO-PHASE0S-READINESS-ASSESSMENT.md`
+

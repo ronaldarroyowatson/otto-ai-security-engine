@@ -76,6 +76,17 @@ export { CorrelationPersistenceStore } from "./rollout/correlation-persistence-s
 export { Wave2aControlledMutationRolloutService } from "./rollout/wave2a-controlled-mutation-rollout-service.js";
 export { WAVE2B_CAPABILITIES, WAVE2B_OPERATIONS, getWave2bOperation } from "./rollout/wave2b-capabilities.js";
 export { Wave2bControlledMetadataRolloutService } from "./rollout/wave2b-controlled-metadata-rollout-service.js";
+export {
+  WAVE2CA_CAPABILITIES,
+  WAVE2CA_CLASSIFICATIONS,
+  WAVE2CA_APPROVAL_REQUIRED_CLASSIFICATIONS,
+  WAVE2CA_OPERATIONS,
+  getWave2caOperation,
+  isValidContextClassification,
+  requiresApprovalForContextClassification
+} from "./rollout/wave2ca-capabilities.js";
+export { digestContextCreateRequest, validateContextCreateEnvelope } from "./rollout/wave2ca-context-create-envelope.js";
+export { Wave2caContextCreateRolloutService } from "./rollout/wave2ca-context-create-rollout-service.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {
