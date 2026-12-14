@@ -123,3 +123,14 @@ Documentation:
 - `docs/security/OTTO-WAVE2CA-CERTIFICATION.md`
 - `docs/security/OTTO-PHASE0S-READINESS-ASSESSMENT.md`
 
+## Context Update Security Design (Phase 0T)
+
+Documentation:
+
+- `OTTO-PHASE0T-SYNCHRONIZATION-REPORT.md`
+- `docs/security/OTTO-CONTEXT-UPDATE-CAPABILITY-CATALOG.md`
+- `docs/security/OTTO-CONTEXT-UPDATE-POLICY-DESIGN.md`
+- `docs/security/OTTO-CONTEXT-UPDATE-AUDIT-DESIGN.md`
+- `docs/security/OTTO-WAVE2CB-DRAFT-SCOPE.md`
+- `docs/security/OTTO-PHASE0U-READINESS-ASSESSMENT.md`
+
