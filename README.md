@@ -144,3 +144,13 @@ Documentation:
 - `docs/security/OTTO-WAVE2CB-CERTIFICATION.md`
 - `docs/security/OTTO-PHASE0V-READINESS-ASSESSMENT.md`
 
+## Zero-Trust Capability Audit (Audit-1)
+
+Documentation:
+
+- `OTTO-AUDIT-1-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-ZERO-TRUST-CAPABILITY-AUDIT.md`
+- `docs/security/OTTO-SECURITY-GAP-ANALYSIS.md`
+- `docs/security/OTTO-ROLLOUT-COVERAGE-MATRIX.md`
+- `docs/security/OTTO-NEXT-PHASE-RECOMMENDATION.md`
+
