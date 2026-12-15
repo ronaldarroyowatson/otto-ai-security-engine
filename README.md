@@ -154,3 +154,13 @@ Documentation:
 - `docs/security/OTTO-ROLLOUT-COVERAGE-MATRIX.md`
 - `docs/security/OTTO-NEXT-PHASE-RECOMMENDATION.md`
 
+## Execution Security Audit (Audit-2)
+
+Documentation:
+
+- `OTTO-AUDIT-2-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-EXECUTION-SECURITY-PREREQUISITES.md`
+- `docs/security/OTTO-SECURITY-GAP-REMEDIATION-PLAN.md`
+- `docs/security/OTTO-EXECUTION-READINESS-ASSESSMENT.md`
+- `docs/security/OTTO-NEXT-WAVE-RECOMMENDATION.md`
+
