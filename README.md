@@ -174,3 +174,13 @@ Documentation:
 - `docs/security/OTTO-EXECUTION-GATE-REQUIREMENTS.md`
 - `docs/security/OTTO-HARDENING-PHASE-RECOMMENDATION.md`
 
+## Authenticated Ingress and Dispatch Closure (Hardening-2)
+
+Documentation:
+
+- `OTTO-HARDENING2-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-HARDENING2-IMPLEMENTATION-REPORT.md`
+- `docs/security/OTTO-HARDENING2-TEST-RESULTS.md`
+- `docs/security/OTTO-HARDENING2-CERTIFICATION.md`
+- `docs/security/OTTO-HARDENING3-READINESS-ASSESSMENT.md`
+

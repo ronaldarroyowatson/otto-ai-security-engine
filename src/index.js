@@ -101,6 +101,8 @@ export {
   validateContextMetadataUpdateEnvelope
 } from "./rollout/wave2cb-context-update-envelope.js";
 export { Wave2cbMetadataContextUpdateRolloutService } from "./rollout/wave2cb-metadata-context-update-rollout-service.js";
+export { CanonicalPrincipalResolver } from "./hardened-ingress/canonical-principal-resolver.js";
+export { DefaultDenyDispatchGuard } from "./hardened-ingress/default-deny-dispatch-guard.js";
 
 export class PermissionPolicy {
   constructor(subject, permissions = {}, allowedResources = {}) {
