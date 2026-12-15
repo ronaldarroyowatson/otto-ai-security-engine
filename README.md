@@ -164,3 +164,13 @@ Documentation:
 - `docs/security/OTTO-EXECUTION-READINESS-ASSESSMENT.md`
 - `docs/security/OTTO-NEXT-WAVE-RECOMMENDATION.md`
 
+## Execution Hardening Gate (Hardening-1)
+
+Documentation:
+
+- `OTTO-HARDENING-GATE-SYNCHRONIZATION-SUMMARY.md`
+- `docs/security/OTTO-HARDENING-GATE-ROADMAP.md`
+- `docs/security/OTTO-EXECUTION-BLOCKER-MATRIX.md`
+- `docs/security/OTTO-EXECUTION-GATE-REQUIREMENTS.md`
+- `docs/security/OTTO-HARDENING-PHASE-RECOMMENDATION.md`
+
